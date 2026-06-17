@@ -59,7 +59,9 @@ class ArchiveController extends Controller
                 ['conversation_id' => $conversation->id],
                 ['archived_by_user_id' => auth()->id()]
             );
-            $mailboxes[$conversation->mailbox_id] = $conversation->mailbox;
+            if ($conversation->mailbox) {
+                $mailboxes[$conversation->mailbox_id] = $conversation->mailbox;
+            }
             $count++;
         }
         foreach ($mailboxes as $mailbox) {

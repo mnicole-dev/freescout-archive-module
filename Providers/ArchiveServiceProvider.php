@@ -56,12 +56,19 @@ class ArchiveServiceProvider extends ServiceProvider
         // Cœur du comportement : définit la requête du dossier Archivées et exclut les archivées partout ailleurs.
         \Eventy::addFilter('folder.conversations_query', function ($query, $folder, $user_id) {
             if ($folder->type == self::FOLDER_TYPE) {
-                return Conversation::where('mailbox_id', $folder->mailbox_id)
+                $archived_query = Conversation::where('mailbox_id', $folder->mailbox_id)
                     ->where('state', Conversation::STATE_PUBLISHED)
                     ->where('status', '!=', Conversation::STATUS_SPAM)
                     ->whereIn('conversations.id', function ($q) {
                         $q->select('conversation_id')->from('archived_conversations');
                     });
+                // Respecter la restriction « voir uniquement mes conversations assignées »
+                // (le cœur l'applique sur les dossiers standard ; on la rejoue ici car on renvoie une requête neuve).
+                $user = auth()->user();
+                if ($user_id && $user && $user->id == $user_id && $user->canSeeOnlyAssignedConversations()) {
+                    $archived_query->where('user_id', $user_id);
+                }
+                return $archived_query;
             }
             return $query->whereNotIn('conversations.id', function ($q) {
                 $q->select('conversation_id')->from('archived_conversations');
