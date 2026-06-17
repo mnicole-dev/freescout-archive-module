@@ -1,0 +1,19 @@
+{
+  "name": "Archive",
+  "alias": "archive",
+  "description": "Archive conversations to set them aside: archived conversations leave active folders and appear in a dedicated Archived folder.",
+  "version": "1.0.0",
+  "detailsUrl": "https://github.com/mnicole-dev/freescout-archive-module",
+  "author": "KodeSaaS",
+  "authorUrl": "https://kodesaas.com",
+  "requiredAppVersion": "1.8.0",
+  "license": "AGPL-3.0",
+  "keywords": [],
+  "active": 0,
+  "order": 0,
+  "img": "",
+  "providers": ["Modules\\Archive\\Providers\\ArchiveServiceProvider"],
+  "aliases": {},
+  "files": ["start.php"],
+  "requires": []
+}
